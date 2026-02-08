@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Valentine 💘</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      background: #0e0b16;
+    }
+
+    .bg {
+      position: fixed;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      animation: slideshow 24s infinite;
+      z-index: -2;
+    }
+
+    @keyframes slideshow {
+      0% {
+        background-image:
+          linear-gradient(rgba(14,11,22,0.45), rgba(14,11,22,0.6)),
+          url('photo1.jpg');
+      }
+      25% {
+        background-image:
+          linear-gradient(rgba(14,11,22,0.45), rgba(14,11,22,0.6)),
+          url('photo2.jpg');
+      }
+      50% {
+        background-image:
+          linear-gradient(rgba(14,11,22,0.45), rgba(14,11,22,0.6)),
+          url('photo3.jpg');
+      }
+      75% {
+        background-image:
+          linear-gradient(rgba(14,11,22,0.45), rgba(14,11,22,0.6)),
+          url('photo4.jpg');
+      }
+      100% {
+        background-image:
+          linear-gradient(rgba(14,11,22,0.45), rgba(14,11,22,0.6)),
+          url('photo1.jpg');
+      }
+    }
+
+    .container {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      padding-bottom: env(safe-area-inset-bottom);
+      text-align: center;
+      color: #fff;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.07);
+      backdrop-filter: blur(16px);
+      border-radius: 26px;
+      padding: 36px 26px 44px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.45);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      line-height: 1.5;
+      margin-bottom: 26px;
+    }
+
+    h1 span { color: #ff9ecb; font-weight: 700; }
+
+    .buttons {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+    }
+
+    button {
+      width: 100%;
+      max-width: 260px;
+      padding: 14px 22px;
+      font-size: 15px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* YES button glow (no transform animation) */
+    #yes {
+      background: linear-gradient(135deg, #ff5fa2, #ff9ecb);
+      color: white;
+      box-shadow: 0 0 0 rgba(255,95,162,0.6);
+      animation: glow 2s infinite;
+    }
+
+    @keyframes glow {
+      0% { box-shadow: 0 0 0 rgba(255,95,162,0.6); }
+      50% { box-shadow: 0 0 18px rgba(255,95,162,0.8); }
+      100% { box-shadow: 0 0 0 rgba(255,95,162,0.6); }
+    }
+
+    #no {
+      background: rgba(255,255,255,0.15);
+      color: white;
+    }
+
+    .success {
+      display: none;
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      margin-top: 18px;
+      color: #ffd6e8;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hearts span {
+      position: fixed;
+      bottom: -20px;
+      font-size: 22px;
+      animation: floatUp 5s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.6); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+
+  <div class="container">
+    <div class="card">
+      <h1 id="question">
+        Even though it's our "default setting",
+        I would still ask you.<br />
+        Dear <span>Sara Sharma</span>,<br />
+        will you be my Valentine, this year and forever?
+      </h1>
+
+      <div class="buttons" id="buttons">
+        <button id="yes">Definitely Yes 💖</button>
+        <button id="no">No 🙈</button>
+      </div>
+
+      <div class="success" id="success">
+        Just the answer I was hoping for.<br />
+        I love you so much 💕
+      </div>
+    </div>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    const noBtn = document.getElementById('no');
+    const yesBtn = document.getElementById('yes');
+    const success = document.getElementById('success');
+    const hearts = document.getElementById('hearts');
+
+    let yesScale = 1;
+    let noScale = 1;
+    let clicked = false;
+
+    noBtn.addEventListener('click', () => {
+      yesScale += 0.15;
+      noScale -= 0.12;
+
+      yesBtn.style.transform = `scale(${yesScale})`;
+      noBtn.style.transform = `scale(${Math.max(noScale, 0.4)})`;
+
+      if (noScale <= 0.4) {
+        noBtn.innerText = 'Okay fine 😭';
+      }
+    });
+
+    yesBtn.addEventListener('click', () => {
+      if (clicked) return;
+      clicked = true;
+
+      document.getElementById('question').style.display = 'none';
+      document.getElementById('buttons').style.display = 'none';
+
+      success.style.display = 'block';
+      launchHearts();
+    });
+
+    function launchHearts() {
+      for (let i = 0; i < 26; i++) {
+        const heart = document.createElement('span');
+        heart.innerText = '💖';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = 3 + Math.random() * 2 + 's';
+        hearts.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+      }
+    }
+  </script>
+</body>
+</html>
